@@ -16,3 +16,25 @@ variable "tags" {
     type = map(string)
     default = {} 
     }
+
+variable "enable_azure_firewall" {
+  description = "Deploy and manage an Azure Firewall in this VNet for egress control."
+  type        = bool
+  default     = false
+}
+
+variable "azure_firewall_subnet_cidr" {
+  description = "CIDR for the dedicated AzureFirewallSubnet (minimum /26)."
+  type        = string
+  default     = "10.100.3.0/26"
+}
+
+variable "azure_firewall_sku" {
+  description = "Azure Firewall SKU tier."
+  type        = string
+  default     = "Standard"
+  validation {
+    condition     = contains(["Basic", "Standard", "Premium"], var.azure_firewall_sku)
+    error_message = "SKU must be Basic, Standard, or Premium."
+  }
+}

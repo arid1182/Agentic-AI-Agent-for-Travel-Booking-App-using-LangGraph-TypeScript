@@ -12,5 +12,9 @@ locals {
     aks_subnet = cidrsubnet(local.vnet_cidr, 8, 1) # /24 node subnet (overlay: pods don't consume VNet IPs)
     api_subnet = cidrsubnet(local.vnet_cidr, 8, 2) # /24 API server VNet integration
     fw_subnet = cidrsubnet(local.vnet_cidr, 8, 3) # /24 firewall VNet integration
-    firewall_hop = var.firewall_private_ip != null && var.firewall_private_ip != "" ? var.firewall_private_ip : null
+    # If Azure Firewall is managed by this module, let it own the private IP.
+    # Otherwise fall back to the user-supplied firewall_private_ip (external NVA).
+    firewall_hop = var.enable_azure_firewall ? null : (
+        var.firewall_private_ip != null && var.firewall_private_ip != "" ? var.firewall_private_ip : null
+    )
 }

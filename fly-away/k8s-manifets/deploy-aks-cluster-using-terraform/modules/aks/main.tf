@@ -151,7 +151,7 @@ resource "azurerm_kubernetes_cluster" "main" {
         vnet_subnet_id                = var.aks_subnet_id
         zones                         = ["1", "2", "3"]
         node_count                    = 2
-        os_disk_type                  = "Ephemeral"
+        os_disk_type                  = "Managed"
         only_critical_addons_enabled  = true
 
         upgrade_settings {
@@ -184,7 +184,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
     min_count             = each.value.min_count
     max_count             = each.value.max_count
     max_pods              = each.value.max_pods
-    os_disk_type          = "Ephemeral"
+    os_disk_type          = "Managed"
     os_disk_size_gb       = each.value.os_disk_size_gb
     os_sku                = each.value.os_sku
     node_labels           = each.value.node_labels

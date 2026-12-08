@@ -214,3 +214,15 @@ variable "log_retention_days" {
     type        = number
     default     = 30
 }
+
+variable "enable_azure_firewall" {
+    description = "Deploy Azure Firewall for outbound egress control."
+    type        = bool
+    default     = false
+}
+
+variable "azure_firewall_sku" {
+    description = "Azure Firewall SKU tier."
+    type        = string
+    default     = "Standard"
+}

@@ -13,7 +13,10 @@ module "network" {
     address_space      = var.vnet_address_space[0]
     aks_subnet_cidr    = local.aks_subnet
     api_subnet_cidr    = local.api_subnet
-    firewall_private_ip = local.firewall_hop
+    firewall_private_ip       = local.firewall_hop
+    enable_azure_firewall     = var.enable_azure_firewall
+    azure_firewall_subnet_cidr = local.fw_subnet
+    azure_firewall_sku       = var.azure_firewall_sku
     enable_api_server_subnet = var.enable_api_server_vnet_integration
 
     tags = local.common_tags
